@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: hsl(var(--bg));
+  color-scheme: dark;
+}
+
+body {
+  background-color: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: 'Roboto', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--stroke));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted));
+}
+
+/* Accent Gradient Utility */
+.accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+.text-accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Keyframes and Animations */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes role-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+
+.animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out forwards;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* Custom typography settings */
+.font-display {
+  font-family: 'Elms Sans', sans-serif;
+}
+
+.font-body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Halftone dot pattern overlay for project cards */
+.halftone-overlay {
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Responsive layout adjustments for short viewports */
+@media (max-height: 720px) and (min-width: 768px) {
+  #home {
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+  }
+
+  #home h1.name-reveal {
+    font-size: clamp(3rem, 12vh, 5.5rem) !important;
+    margin-bottom: 0.5rem !important;
+    line-height: 1.05 !important;
+  }
+
+  #home .linkedin-hero-link {
+    margin-bottom: 0.5rem !important;
+  }
+
+  #home .linkedin-hero-link svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+
+  #home .blur-in {
+    margin-bottom: 0.5rem !important;
+  }
+
+  #home p.blur-in {
+    margin-bottom: 1rem !important;
+    font-size: 0.825rem !important;
+    max-width: 28rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #home .hero-scroll-indicator {
+    bottom: 1rem !important;
+  }
+
+  #home .hero-scroll-indicator span {
+    font-size: 8px !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  #home .hero-scroll-indicator .h-10 {
+    height: 1.5rem !important;
+  }
+}
